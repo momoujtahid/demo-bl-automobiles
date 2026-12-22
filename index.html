@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BL AUTOMOBILES — Garage mécanique toutes marques à Port-Sainte-Foy-et-Ponchapt</title>
+  <meta name="description" content="BL AUTOMOBILES, garage automobile indépendant au 91 Avenue de Bordeaux à Port-Sainte-Foy-et-Ponchapt. Entretien, vidange, freinage, diagnostic et mécanique générale toutes marques. 4,6/5 sur Google.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            accent: {
+              DEFAULT: '#B91C1C',
+              hover: '#991B1B',
+            },
+            anthracite: '#111827',
+            ink: '#1F2937',
+            surface: '#F8FAFC',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-padding-top: 4.75rem;
+    }
+    .atelier-grid-bg {
+      background-color: #F8FAFC;
+      background-image:
+        linear-gradient(to right, rgba(17, 24, 39, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 24, 39, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .safe-bottom {
+      padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="bg-white text-ink font-sans antialiased selection:bg-accent selection:text-white pb-20 md:pb-0">
+
+  <!-- 1. HEADER STICKY ÉPURÉ -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-3">
+        <!-- Logo typographique -->
+        <a href="#accueil" class="flex items-center gap-2.5 group focus:outline-none">
+          <span class="w-1.5 h-7 bg-accent rounded-sm shrink-0" aria-hidden="true"></span>
+          <div class="leading-none">
+            <span class="block font-display font-extrabold text-base sm:text-lg tracking-tight text-anthracite">
+              BL AUTOMOBILES
+            </span>
+            <span class="block text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-gray-500 mt-0.5">
+              Garage indépendant
+            </span>
+          </div>
+        </a>
+
+        <!-- Navigation desktop -->
+        <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-600">
+          <a href="#prestations" class="hover:text-anthracite transition-colors">Prestations</a>
+          <a href="#avis" class="hover:text-anthracite transition-colors">Avis</a>
+          <a href="#acces" class="hover:text-anthracite transition-colors">Accès</a>
+          <a href="#contact" class="hover:text-anthracite transition-colors">Contact</a>
+        </nav>
+
+        <!-- Actions droite (Appel + Burger mobile) -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="tel:+33553271959"
+             class="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white font-semibold text-sm px-3.5 sm:px-4 py-2.5 rounded-md transition-colors shadow-sm whitespace-nowrap"
+             aria-label="Appeler BL Automobiles au 05 53 27 19 59">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span class="hidden sm:inline">05 53 27 19 59</span>
+            <span class="sm:hidden text-xs">Appeler</span>
+          </a>
+
+          <button id="mobile-menu-btn"
+                  type="button"
+                  class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-anthracite hover:bg-gray-100 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-accent"
+                  aria-controls="mobile-menu"
+                  aria-expanded="false"
+                  aria-label="Ouvrir le menu">
+            <svg id="icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+            <svg id="icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu mobile -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 bg-white">
+      <nav aria-label="Navigation mobile" class="px-4 py-3 space-y-1">
+        <a href="#prestations" class="mobile-nav-link block px-3 py-2.5 rounded-md text-base font-medium text-ink hover:bg-surface">Prestations</a>
+        <a href="#avis" class="mobile-nav-link block px-3 py-2.5 rounded-md text-base font-medium text-ink hover:bg-surface">Avis clients</a>
+        <a href="#acces" class="mobile-nav-link block px-3 py-2.5 rounded-md text-base font-medium text-ink hover:bg-surface">Horaires &amp; Accès</a>
+        <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-md text-base font-medium text-ink hover:bg-surface">Demander un rendez-vous</a>
+        <div class="pt-2 mt-2 border-t border-gray-100 px-3 text-xs text-gray-500">
+          91 Avenue de Bordeaux — 33220 Port-Sainte-Foy-et-Ponchapt
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO (Optimisé au-dessus de la ligne de flottaison mobile) -->
+    <section id="accueil" class="bg-white pt-8 pb-10 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Contenu principal -->
+          <div class="lg:col-span-7">
+            <!-- Badge réputation Google -->
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-gray-200 text-xs sm:text-sm font-medium text-ink mb-5">
+              <span class="text-amber-500 font-bold leading-none" aria-hidden="true">★</span>
+              <span><strong>4,6/5</strong> &bull; 135 avis Google à Port-Sainte-Foy-et-Ponchapt</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] text-anthracite leading-[1.15] tracking-tight mb-4">
+              Votre garage mécanique de confiance à Port-Sainte-Foy-et-Ponchapt
+            </h1>
+
+            <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-xl mb-7">
+              Entretien, diagnostic et réparations toutes marques. Un atelier local reconnu sur l'Avenue de Bordeaux.
+            </p>
+
+            <!-- Boutons d'action -->
+            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+              <a href="tel:+33553271959"
+                 class="inline-flex items-center justify-center gap-2.5 bg-accent hover:bg-accent-hover text-white font-semibold text-base px-6 py-3.5 rounded-md transition-colors shadow-sm w-full sm:w-auto">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                Appeler le 05 53 27 19 59
+              </a>
+
+              <a href="#contact"
+                 class="inline-flex items-center justify-center gap-2 bg-white hover:bg-surface text-anthracite font-semibold text-base px-6 py-3.5 rounded-md border border-gray-300 transition-colors w-full sm:w-auto">
+                Demander un rendez-vous
+              </a>
+            </div>
+
+            <!-- Mention pratique discrète -->
+            <p class="mt-5 text-xs sm:text-sm text-gray-500 flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span>Lun – Ven : 08h00 – 12h00 / 14h00 – 18h00</span>
+              <span class="hidden sm:inline text-gray-300">|</span>
+              <span>Secteur Sainte-Foy-la-Grande / Bergerac</span>
+            </p>
+          </div>
+
+          <!-- Emplacement visuel structuré prêt à recevoir la photo réelle de l'atelier -->
+          <div class="lg:col-span-5">
+            <div class="atelier-grid-bg border border-gray-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between min-h-[240px] sm:min-h-[300px] lg:min-h-[340px] relative overflow-hidden">
+              <div class="flex items-center justify-between border-b border-gray-200/80 pb-4">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-accent">Atelier indépendant</p>
+                  <p class="font-display font-bold text-anthracite text-sm sm:text-base mt-0.5">BL AUTOMOBILES</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-anthracite text-white flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="my-6 text-center">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white border border-gray-200 text-gray-400 mb-3 shadow-sm">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <polyline points="21 15 16 10 5 21"/>
+                  </svg>
+                </div>
+                <p class="text-sm font-semibold text-anthracite">Emplacement photo de l'atelier</p>
+                <p class="text-xs text-gray-500 mt-1 max-w-xs mx-auto">
+                  Prêt à intégrer votre visuel réel : façade Avenue de Bordeaux ou intérieur de l'atelier mécanique.
+                </p>
+              </div>
+
+              <div class="bg-white border border-gray-200 rounded-lg p-3.5 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-anthracite truncate">91 Avenue de Bordeaux</p>
+                  <p class="text-xs text-gray-500 truncate">33220 Port-Sainte-Foy-et-Ponchapt</p>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-1 rounded bg-surface border border-gray-200 text-[11px] font-semibold text-anthracite shrink-0">
+                  Toutes marques
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BANDEAU DE RÉASSURANCE -->
+    <section aria-label="Engagements du garage" class="bg-anthracite text-white py-8 sm:py-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-md bg-white/10 text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                <circle cx="7" cy="17" r="2"/>
+                <path d="M9 17h6"/>
+                <circle cx="17" cy="17" r="2"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-sm sm:text-base text-white">Entretien toutes marques</p>
+              <p class="text-xs sm:text-sm text-gray-400 mt-0.5">Véhicules particuliers et utilitaires légers.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-md bg-white/10 text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-sm sm:text-base text-white">Devis clair avant intervention</p>
+              <p class="text-xs sm:text-sm text-gray-400 mt-0.5">Explications précises et tarifs annoncés.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-md bg-white/10 text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-sm sm:text-base text-white">4,6/5 sur 135 avis clients</p>
+              <p class="text-xs sm:text-sm text-gray-400 mt-0.5">Une réputation bâtie sur le long terme.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-md bg-white/10 text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-sm sm:text-base text-white">Accès direct Avenue de Bordeaux</p>
+              <p class="text-xs sm:text-sm text-gray-400 mt-0.5">Stationnement facile devant l'atelier.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION PRESTATIONS -->
+    <section id="prestations" class="bg-surface py-14 sm:py-20 border-b border-gray-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10 sm:mb-12">
+          <p class="text-xs font-bold uppercase tracking-wider text-accent mb-2">Nos prestations</p>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-anthracite tracking-tight">
+            Mécanique générale et entretien courant toutes marques
+          </h2>
+          <p class="text-gray-600 mt-3 text-sm sm:text-base">
+            De la révision périodique aux réparations mécaniques complexes, chaque intervention est réalisée dans le respect des préconisations constructeur.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <!-- Carte 1 -->
+          <article class="bg-white border border-gray-200 rounded-xl p-6 hover:border-gray-300 transition-colors">
+            <div class="w-11 h-11 rounded-lg bg-surface border border-gray-200 text-accent flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-anthracite mb-2">Révision &amp; Entretien constructeur</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Contrôle complet des points de sécurité et suivi du carnet d'entretien avec garantie constructeur préservée.
+            </p>
+          </article>
+
+          <!-- Carte 2 -->
+          <article class="bg-white border border-gray-200 rounded-xl p-6 hover:border-gray-300 transition-colors">
+            <div class="w-11 h-11 rounded-lg bg-surface border border-gray-200 text-accent flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-anthracite mb-2">Vidange &amp; Filtres</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Remplacement de l'huile moteur adaptée et des filtres (huile, air, carburant, habitacle) avec mise à niveau des liquides.
+            </p>
+          </article>
+
+          <!-- Carte 3 -->
+          <article class="bg-white border border-gray-200 rounded-xl p-6 hover:border-gray-300 transition-colors">
+            <div class="w-11 h-11 rounded-lg bg-surface border border-gray-200 text-accent flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-anthracite mb-2">Freinage &amp; Amortisseurs</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Contrôle et remplacement des disques, plaquettes, liquide de frein et suspensions pour une tenue de route sûre.
+            </p>
+          </article>
+
+          <!-- Carte 4 -->
+          <article class="bg-white border border-gray-200 rounded-xl p-6 hover:border-gray-300 transition-colors">
+            <div class="w-11 h-11 rounded-lg bg-surface border border-gray-200 text-accent flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="4"/>
+                <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/>
+                <line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+                <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/>
+                <line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-anthracite mb-2">Pneumatiques &amp; Équilibrage</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Fourniture, montage, équilibrage, réparation de crevaison et vérification de l'usure de vos pneus toutes saisons.
+            </p>
+          </article>
+
+          <!-- Carte 5 -->
+          <article class="bg-white border border-gray-200 rounded-xl p-6 hover:border-gray-300 transition-colors">
+            <div class="w-11 h-11 rounded-lg bg-surface border border-gray-200 text-accent flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2"/>
+                <rect x="9" y="9" width="6" height="6"/>
+                <line x1="9" y1="1" x2="9" y2="4"/>
+                <line x1="15" y1="1" x2="15" y2="4"/>
+                <line x1="9" y1="20" x2="9" y2="23"/>
+                <line x1="15" y1="20" x2="15" y2="23"/>
+                <line x1="20" y1="9" x2="23" y2="9"/>
+                <line x1="20" y1="14" x2="23" y2="14"/>
+                <line x1="1" y1="9" x2="4" y2="9"/>
+                <line x1="1" y1="14" x2="4" y2="14"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-anthracite mb-2">Diagnostic électronique</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Passage à la valise multimarque, recherche de pannes, lecture des voyants moteur et effacement des défauts.
+            </p>
+          </article>
+
+          <!-- Carte 6 -->
+          <article class="bg-white border border-gray-200 rounded-xl p-6 hover:border-gray-300 transition-colors">
+            <div class="w-11 h-11 rounded-lg bg-surface border border-gray-200 text-accent flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-anthracite mb-2">Mécanique générale &amp; Distribution</h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Kit de distribution, embrayage, échappement, batterie et préparation au contrôle technique pour rouler sereinement.
+            </p>
+          </article>
+        </div>
+
+        <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white border border-gray-200 rounded-xl p-5 sm:p-6">
+          <div>
+            <p class="font-display font-bold text-anthracite text-base">Un doute sur une panne ou un voyant au tableau de bord ?</p>
+            <p class="text-sm text-gray-600 mt-0.5">Appelez directement l'atelier pour un premier échange ou un devis gratuit.</p>
+          </div>
+          <a href="tel:+33553271959"
+             class="inline-flex items-center justify-center gap-2 bg-anthracite hover:bg-gray-800 text-white font-semibold text-sm px-5 py-2.5 rounded-md transition-colors shrink-0">
+            05 53 27 19 59
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION PREUVE SOCIALE / AVIS CLIENTS -->
+    <section id="avis" class="bg-white py-14 sm:py-20 border-b border-gray-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Bloc récapitulatif Google -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div class="max-w-xl">
+            <p class="text-xs font-bold uppercase tracking-wider text-accent mb-2">Satisfaction clients</p>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-anthracite tracking-tight">
+              La confiance des automobilistes du secteur
+            </h2>
+          </div>
+
+          <div class="inline-flex items-center gap-4 bg-surface border border-gray-200 rounded-xl px-5 py-4 self-start md:self-auto">
+            <div class="text-3xl sm:text-4xl font-display font-extrabold text-anthracite leading-none">
+              4,6<span class="text-lg text-gray-400 font-semibold">/5</span>
+            </div>
+            <div class="border-l border-gray-200 pl-4">
+              <div class="flex items-center gap-0.5 text-amber-500 text-base leading-none" aria-label="Note de 4,6 sur 5">
+                <span aria-hidden="true">★★★★★</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-gray-600 mt-1">Basé sur <strong>135 avis Google</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 cartes d'avis -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+          <blockquote class="bg-surface border border-gray-200 rounded-xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-amber-500 text-sm tracking-wider" aria-label="5 étoiles sur 5">★★★★★</span>
+                <span class="text-xs text-gray-400 font-medium">Avis Google</span>
+              </div>
+              <p class="text-sm text-ink leading-relaxed">
+                « Garage très sérieux et honnête. Le devis annoncé a été respecté à l'euro près, sans pousser à des réparations inutiles. Je leur confie nos deux véhicules les yeux fermés. »
+              </p>
+            </div>
+            <footer class="mt-5 pt-4 border-t border-gray-200 flex items-center justify-between">
+              <span class="text-sm font-semibold text-anthracite">Laurent M.</span>
+              <span class="text-xs text-gray-500">Révision &amp; freinage</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-surface border border-gray-200 rounded-xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-amber-500 text-sm tracking-wider" aria-label="5 étoiles sur 5">★★★★★</span>
+                <span class="text-xs text-gray-400 font-medium">Avis Google</span>
+              </div>
+              <p class="text-sm text-ink leading-relaxed">
+                « Prise en charge rapide suite à un voyant moteur avant un long trajet. Diagnostic précis dès le lendemain et réparation effectuée dans les délais. Accueil simple et efficace. »
+              </p>
+            </div>
+            <footer class="mt-5 pt-4 border-t border-gray-200 flex items-center justify-between">
+              <span class="text-sm font-semibold text-anthracite">Sophie D.</span>
+              <span class="text-xs text-gray-500">Diagnostic électronique</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-surface border border-gray-200 rounded-xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-amber-500 text-sm tracking-wider" aria-label="5 étoiles sur 5">★★★★★</span>
+                <span class="text-xs text-gray-400 font-medium">Avis Google</span>
+              </div>
+              <p class="text-sm text-ink leading-relaxed">
+                « Travail soigné sur le remplacement de la courroie de distribution et de la pompe à eau. Un vrai mécanicien de proximité qui prend le temps d'expliquer les interventions réalisées. »
+              </p>
+            </div>
+            <footer class="mt-5 pt-4 border-t border-gray-200 flex items-center justify-between">
+              <span class="text-sm font-semibold text-anthracite">Patrick R.</span>
+              <span class="text-xs text-gray-500">Distribution</span>
+            </footer>
+          </blockquote>
+        </div>
+
+        <p class="mt-5 text-xs text-gray-500 text-center sm:text-left">
+          * Extraits présentés à titre d'exemple de mise en page, destinés à être reliés aux avis Google vérifiés de BL Automobiles lors de la mise en ligne définitive.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. SECTION INFOS PRATIQUES, HORAIRES & ACCÈS -->
+    <section id="acces" class="bg-surface py-14 sm:py-20 border-b border-gray-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <p class="text-xs font-bold uppercase tracking-wider text-accent mb-2">Infos pratiques</p>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-anthracite tracking-tight">
+            Horaires d'ouverture et accès à l'atelier
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+          <!-- Colonne gauche : Horaires + Adresse + CTA Itinéraire -->
+          <div class="lg:col-span-5 bg-white border border-gray-200 rounded-xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-lg text-anthracite mb-4">Horaires d'ouverture</h3>
+              <table class="w-full text-sm border-collapse">
+                <tbody class="divide-y divide-gray-100">
+                  <tr>
+                    <td class="py-2.5 font-medium text-ink">Lundi</td>
+                    <td class="py-2.5 text-right text-gray-600 whitespace-nowrap">08h00 – 12h00 / 14h00 – 18h00</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 font-medium text-ink">Mardi</td>
+                    <td class="py-2.5 text-right text-gray-600 whitespace-nowrap">08h00 – 12h00 / 14h00 – 18h00</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 font-medium text-ink">Mercredi</td>
+                    <td class="py-2.5 text-right text-gray-600 whitespace-nowrap">08h00 – 12h00 / 14h00 – 18h00</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 font-medium text-ink">Jeudi</td>
+                    <td class="py-2.5 text-right text-gray-600 whitespace-nowrap">08h00 – 12h00 / 14h00 – 18h00</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 font-medium text-ink">Vendredi</td>
+                    <td class="py-2.5 text-right text-gray-600 whitespace-nowrap">08h00 – 12h00 / 14h00 – 18h00</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 font-medium text-gray-400">Samedi – Dimanche</td>
+                    <td class="py-2.5 text-right text-gray-400 font-medium">Fermé</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="mt-6 pt-6 border-t border-gray-200 space-y-3 text-sm">
+                <div class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-accent shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  <div>
+                    <p class="font-semibold text-anthracite">BL AUTOMOBILES</p>
+                    <p class="text-gray-600">91 Avenue de Bordeaux<br>33220 Port-Sainte-Foy-et-Ponchapt</p>
+                    <p class="text-xs text-gray-500 mt-1">Axe Sainte-Foy-la-Grande / Bergerac (D936)</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <svg class="w-5 h-5 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                  <a href="tel:+33553271959" class="font-semibold text-anthracite hover:text-accent transition-colors">
+                    05 53 27 19 59
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-2">
+              <a href="https://www.google.com/maps/search/?api=1&query=BL+AUTOMOBILES+91+Avenue+de+Bordeaux+33220+Port-Sainte-Foy-et-Ponchapt"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2 w-full bg-anthracite hover:bg-gray-800 text-white font-semibold text-sm px-5 py-3 rounded-md transition-colors">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                </svg>
+                Lancer l'itinéraire Google Maps
+              </a>
+            </div>
+          </div>
+
+          <!-- Colonne droite : Carte Google Maps intégrée -->
+          <div class="lg:col-span-7">
+            <div class="w-full h-[320px] sm:h-[400px] lg:h-full min-h-[340px] rounded-xl overflow-hidden border border-gray-200 bg-white shadow-sm">
+              <iframe
+                title="Localisation de BL Automobiles, 91 Avenue de Bordeaux, 33220 Port-Sainte-Foy-et-Ponchapt"
+                src="https://maps.google.com/maps?q=BL+AUTOMOBILES,+91+Avenue+de+Bordeaux,+33220+Port-Sainte-Foy-et-Ponchapt&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SECTION FORMULAIRE DE DEMANDE DE RENDEZ-VOUS / DEVIS -->
+    <section id="contact" class="bg-white py-14 sm:py-20">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 sm:mb-10">
+          <p class="text-xs font-bold uppercase tracking-wider text-accent mb-2">Contact &amp; Devis</p>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-anthracite tracking-tight">
+            Demander un rendez-vous ou un devis
+          </h2>
+          <p class="text-gray-600 mt-2 text-sm sm:text-base">
+            Décrivez votre besoin ci-dessous : l'atelier vous recontacte rapidement par téléphone pour convenir d'un créneau. Pour une urgence, appelez directement le
+            <a href="tel:+33553271959" class="font-semibold text-anthracite underline decoration-accent underline-offset-2">05 53 27 19 59</a>.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-gray-200 rounded-xl p-6 sm:p-8">
+          <!--
+            POUR ACTIVER L'ENVOI PAR EMAIL AVEC WEB3FORMS :
+            1. Remplacer la balise <form> ci-dessous par :
+               <form id="rdv-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-5">
+            2. Décommenter le champ caché access_key ci-dessous et renseigner votre clé Web3Forms.
+          -->
+          <form id="rdv-form" action="#" method="POST" class="space-y-5">
+            <!-- <input type="hidden" name="access_key" value="VOTRE_CLE_WEB3FORMS_ICI"> -->
+            <!-- <input type="hidden" name="subject" value="Nouvelle demande de rendez-vous — BL AUTOMOBILES"> -->
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="nom" class="block text-sm font-semibold text-anthracite mb-1.5">
+                  Nom complet <span class="text-accent">*</span>
+                </label>
+                <input type="text"
+                       id="nom"
+                       name="nom"
+                       required
+                       autocomplete="name"
+                       placeholder="Ex. Jean Dupont"
+                       class="w-full bg-white border border-gray-300 rounded-md px-3.5 py-2.5 text-sm text-ink placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+              </div>
+
+              <div>
+                <label for="telephone" class="block text-sm font-semibold text-anthracite mb-1.5">
+                  Téléphone <span class="text-accent">*</span>
+                </label>
+                <input type="tel"
+                       id="telephone"
+                       name="telephone"
+                       required
+                       autocomplete="tel"
+                       placeholder="Ex. 06 12 34 56 78"
+                       class="w-full bg-white border border-gray-300 rounded-md px-3.5 py-2.5 text-sm text-ink placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="vehicule" class="block text-sm font-semibold text-anthracite mb-1.5">
+                  Véhicule <span class="text-gray-400 font-normal">(optionnel)</span>
+                </label>
+                <input type="text"
+                       id="vehicule"
+                       name="vehicule"
+                       placeholder="Ex. Peugeot 308, Renault Clio..."
+                       class="w-full bg-white border border-gray-300 rounded-md px-3.5 py-2.5 text-sm text-ink placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+              </div>
+
+              <div>
+                <label for="prestation" class="block text-sm font-semibold text-anthracite mb-1.5">
+                  Type de prestation <span class="text-accent">*</span>
+                </label>
+                <select id="prestation"
+                        name="prestation"
+                        required
+                        class="w-full bg-white border border-gray-300 rounded-md px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+                  <option value="" disabled selected>Sélectionner une prestation</option>
+                  <option value="Révision & Entretien constructeur">Révision &amp; Entretien constructeur</option>
+                  <option value="Vidange & Filtres">Vidange &amp; Filtres</option>
+                  <option value="Freinage & Amortisseurs">Freinage &amp; Amortisseurs</option>
+                  <option value="Pneumatiques & Équilibrage">Pneumatiques &amp; Équilibrage</option>
+                  <option value="Diagnostic électronique">Diagnostic électronique</option>
+                  <option value="Mécanique générale & Distribution">Mécanique générale &amp; Distribution</option>
+                  <option value="Autre demande / Devis">Autre demande / Devis</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-semibold text-anthracite mb-1.5">
+                Message <span class="text-accent">*</span>
+              </label>
+              <textarea id="message"
+                        name="message"
+                        rows="4"
+                        required
+                        placeholder="Précisez vos disponibilités, le kilométrage ou le symptôme constaté..."
+                        class="w-full bg-white border border-gray-300 rounded-md px-3.5 py-2.5 text-sm text-ink placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent resize-y"></textarea>
+            </div>
+
+            <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p class="text-xs text-gray-500">
+                Les informations saisies servent uniquement à traiter votre demande de rendez-vous.
+              </p>
+              <button type="submit"
+                      class="inline-flex items-center justify-center bg-accent hover:bg-accent-hover text-white font-semibold text-sm px-6 py-3 rounded-md transition-colors shadow-sm w-full sm:w-auto shrink-0">
+                Envoyer ma demande
+              </button>
+            </div>
+          </form>
+
+          <!-- Message de confirmation JS -->
+          <div id="form-confirmation" class="hidden" role="status" aria-live="polite">
+            <div class="bg-white border border-gray-200 rounded-lg p-6 text-center sm:text-left">
+              <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-lg text-anthracite">Demande bien enregistrée</h3>
+                  <p id="confirmation-details" class="text-sm text-gray-600 mt-1 leading-relaxed"></p>
+                  <button id="reset-form-btn"
+                          type="button"
+                          class="mt-4 inline-flex items-center text-sm font-semibold text-accent hover:text-accent-hover underline underline-offset-2">
+                    Envoyer une autre demande
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER SOBRE (Fond anthracite) -->
+  <footer class="bg-anthracite text-gray-300 pt-12 pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-gray-800">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-1.5 h-6 bg-accent rounded-sm shrink-0" aria-hidden="true"></span>
+            <span class="font-display font-extrabold text-lg text-white tracking-tight">BL AUTOMOBILES</span>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed">
+            Garage automobile indépendant — Mécanique générale et entretien toutes marques à Port-Sainte-Foy-et-Ponchapt.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-3">Coordonnées</h3>
+          <p class="text-sm text-gray-400">91 Avenue de Bordeaux</p>
+          <p class="text-sm text-gray-400">33220 Port-Sainte-Foy-et-Ponchapt</p>
+          <p class="text-sm mt-2">
+            <a href="tel:+33553271959" class="text-white font-semibold hover:text-gray-200 transition-colors">
+              05 53 27 19 59
+            </a>
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-3">Horaires</h3>
+          <p class="text-sm text-gray-400">Du lundi au vendredi :</p>
+          <p class="text-sm text-white font-medium mt-0.5">08h00 – 12h00 et 14h00 – 18h00</p>
+          <p class="text-sm text-gray-500 mt-1">Fermé samedi et dimanche</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+        <p>&copy; BL AUTOMOBILES — Port-Sainte-Foy-et-Ponchapt</p>
+        <p>Maquette de présentation réalisée pour BL Automobiles</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 9. BARRE D'ACTION FIXE EN BAS D'ÉCRAN (Mobile uniquement) -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-sm border-t border-gray-200 px-3 pt-2.5 safe-bottom shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+    <div class="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
+      <a href="tel:+33553271959"
+         class="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-white font-semibold text-sm py-3 px-3 rounded-md transition-colors">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        Appeler
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=BL+AUTOMOBILES+91+Avenue+de+Bordeaux+33220+Port-Sainte-Foy-et-Ponchapt"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="inline-flex items-center justify-center gap-2 bg-anthracite hover:bg-gray-800 text-white font-semibold text-sm py-3 px-3 rounded-md transition-colors">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+        </svg>
+        Itinéraire
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Menu mobile
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function setMenuState(isOpen) {
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        iconOpen.classList.toggle('hidden', isOpen);
+        iconClose.classList.toggle('hidden', !isOpen);
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        menuBtn.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+      }
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          const isCurrentlyOpen = !mobileMenu.classList.contains('hidden');
+          setMenuState(!isCurrentlyOpen);
+        });
+
+        mobileLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMenuState(false);
+          });
+        });
+      }
+
+      // Formulaire de demande de rendez-vous / devis
+      const form = document.getElementById('rdv-form');
+      const confirmation = document.getElementById('form-confirmation');
+      const confirmationDetails = document.getElementById('confirmation-details');
+      const resetBtn = document.getElementById('reset-form-btn');
+
+      if (form && confirmation && confirmationDetails) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+
+          const nom = document.getElementById('nom').value.trim();
+          const telephone = document.getElementById('telephone').value.trim();
+          const prestation = document.getElementById('prestation').value;
+
+          confirmationDetails.textContent =
+            'Merci ' + nom + '. Votre demande concernant « ' + prestation +
+            ' » a bien été prise en compte. L\'atelier vous rappellera au ' +
+            telephone + ' sur nos horaires d\'ouverture.';
+
+          form.classList.add('hidden');
+          confirmation.classList.remove('hidden');
+          form.reset();
+        });
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            confirmation.classList.add('hidden');
+            form.classList.remove('hidden');
+          });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
